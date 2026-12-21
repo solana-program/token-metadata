@@ -33,7 +33,7 @@
         "clean": "shx rm -rf lib **/*.tsbuildinfo || true",
         "deploy": "npm run deploy:docs",
         "deploy:docs": "npm run docs && gh-pages --dest token-metadata/js --dist docs --dotfiles",
-        "docs": "shx rm -rf docs && typedoc && shx cp .nojekyll docs/",
+        "docs": "shx rm -rf docs && pnpm --package=typedoc@^0.28.20 --package=typescript@^6.0.3 dlx typedoc && shx cp .nojekyll docs/",
         "lint": "oxlint --max-warnings 0",
         "lint:fix": "oxlint --fix",
         "format": "oxfmt --check src test",
@@ -42,7 +42,7 @@
         "postbuild": "shx echo '{ \"type\": \"commonjs\" }' > lib/cjs/package.json",
         "reinstall": "npm run nuke && npm install",
         "release": "npm run clean && npm run build",
-        "test": "mocha test",
+        "test": "tsc -p tsconfig.json && mocha test",
         "watch": "tsc --build --verbose --watch tsconfig.all.json"
     },
     "peerDependencies": {
@@ -64,9 +64,8 @@
         "oxfmt": "^0.83.0",
         "oxlint": "^1.75.0",
         "shx": "^0.4.0",
-        "ts-node": "^10.9.2",
         "tslib": "^2.8.1",
-        "typedoc": "^0.28.19",
-        "typescript": "^6.0.3"
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2"
     }
 }
